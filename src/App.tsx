@@ -299,6 +299,7 @@ function App() {
   const [garden, setGarden] = useState<GardenRecord[]>(readGarden);
   const [view, setView] = useState<View>("today");
   const [finale, setFinale] = useState<Finale>(null);
+  const [finaleDialogVisible, setFinaleDialogVisible] = useState(false);
   const lastTick = useRef(Date.now());
 
   const verdict = getMonsterVerdict(day.productiveSeconds, day.lostSeconds);
@@ -361,7 +362,14 @@ function App() {
 
   function finishDay() {
     if (day.productiveSeconds + day.lostSeconds === 0) return;
-    setFinale(verdict.hatched ? "hatched" : "success");
+    if (verdict.hatched) {
+      setFinaleDialogVisible(false);
+      setFinale("hatched");
+      window.setTimeout(() => setFinaleDialogVisible(true), 1200);
+      return;
+    }
+    setFinale("success");
+    setFinaleDialogVisible(true);
   }
 
   function archiveDay(result: "plant" | "monster") {
@@ -379,6 +387,7 @@ function App() {
     setGarden((current) => [record, ...current]);
     setDay(createFreshDay());
     setFinale(null);
+    setFinaleDialogVisible(false);
     setView("garden");
   }
 
@@ -521,7 +530,7 @@ function App() {
             </div>
           </section>
 
-          {finale && (
+          {finale && finaleDialogVisible && (
             <div className="finale-backdrop" role="dialog" aria-modal="true">
               <div className="finale-card">
                 {finale === "success" ? (
@@ -530,7 +539,7 @@ function App() {
                     <h2>Растение остаётся в саду</h2>
                     <p>Сегодня фокуса было больше, чем пауз и отвлечений. Отличная почва.</p>
                     <button className="primary-action" onClick={() => archiveDay("plant")}>Посадить в сад <span>→</span></button>
-                    <button className="modal-close" onClick={() => setFinale(null)}>Вернуться</button>
+                    <button className="modal-close" onClick={() => { setFinale(null); setFinaleDialogVisible(false); }}>Вернуться</button>
                   </>
                 ) : (
                   <>

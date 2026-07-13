@@ -2,10 +2,21 @@
   "name": "focus-biome",
   "private": true,
   "version": "0.1.0",
+  "description": "A local-first focus timer that turns deep-work sessions into a living generative garden.",
+  "license": "MIT",
+  "homepage": "https://lanezft.github.io/focus-biome/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lanezft/focus-biome.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lanezft/focus-biome/issues"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest"
   },
@@ -20,5 +31,13 @@
     "typescript": "latest",
     "vite": "latest",
     "vitest": "latest"
-  }
+  },
+  "keywords": [
+    "focus-timer",
+    "productivity",
+    "generative-art",
+    "local-first",
+    "gamification",
+    "svg"
+  ]
 }
